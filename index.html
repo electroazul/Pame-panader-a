@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PamePanadería - Menú Digital</title>
+    <style>
+        :root {
+            --bg-principal: #121212;
+            --bg-tarjeta: #1a1a1a;
+            --dorado: #d4af37;
+            --dorado-suave: #aa8c2c;
+            --texto-blanco: #ffffff;
+            --texto-gris: #b3b3b3;
+            --borde: #2a2a2a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-principal);
+            color: var(--texto-blanco);
+            line-height: 1.6;
+            padding-bottom: 60px;
+        }
+
+        /* --- PORTADA PRINCIPAL (HERO) --- */
+        .portada {
+            height: 100vh;
+            position: relative;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.85)), url('fondo-hero.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .logo-contenedor {
+            max-width: 250px;
+            margin-bottom: 20px;
+        }
+
+        .logo-contenedor img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .portada h1 {
+            font-size: 3rem;
+            color: var(--dorado);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .portada p {
+            font-size: 1.2rem;
+            color: var(--texto-gris);
+            font-style: italic;
+            margin-bottom: 30px;
+            max-width: 600px;
+        }
+
+        .btn-bajar {
+            background-color: var(--dorado);
+            color: #000000;
+            padding: 12px 30px;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 25px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-bajar:hover {
+            background-color: var(--texto-blanco);
+        }
+
+        /* --- MENÚ Y CATEGORÍAS --- */
+        .contenedor {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .seccion-titulo {
+            color: var(--dorado);
+            font-size: 2rem;
+            margin: 50px 0 25px 0;
+            border-bottom: 2px solid var(--dorado-suave);
+            padding-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* BANNER HORIZONTAL 16:9 */
+        .banner-horizontal {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background-color: #1f1f1f;
+            border: 1px solid var(--borde);
+            border-radius: 12px;
+            margin-bottom: 30px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .banner-horizontal img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* DISEÑO DE GRILLA VERTICAL */
+        .grid-productos {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+
+        @media (min-width: 768px) {
+            .grid-productos {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .grid-productos {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .tarjeta-producto {
+            background-color: var(--bg-tarjeta);
+            border: 1px solid var(--borde);
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .tarjeta-producto:hover {
+            transform: translateY(-5px);
+            border-color: var(--dorado);
+        }
+
+        .foto-producto {
+            width: 100%;
+            height: 220px;
+            background-color: #222222;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .foto-producto img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .placeholder-camara {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 2rem;
+            color: #444444;
+            text-align: center;
+            width: 100%;
+        }
+
+        .info-producto {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .info-producto h3 {
+            color: var(--texto-blanco);
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            border-bottom: 1px solid #2a2a2a;
+            padding-bottom: 5px;
+        }
+
+        .info-producto p {
+            color: var(--texto-gris);
+            font-size: 0.95rem;
+            flex-grow: 1;
+        }
+
+        /* DETALLE PRODUCTO DESTACADO */
+        .destacado {
+            border: 1px solid var(--dorado);
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.1);
+        }
+
+        .destacado-tag {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: var(--dorado);
+            color: #000000;
+            font-size: 0.75rem;
+            font-weight: bold;
+            padding: 4px 10px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            z-index: 10;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 60px 20px;
+            border-top: 1px solid var(--borde);
+            background-color: #0a0a0a;
+            margin-top: 80px;
+        }
+
+        footer p {
+            margin-bottom: 25px;
+            font-size: 1.2rem;
+            color: var(--texto-blanco);
+        }
+
+        .btn-contacto {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: var(--dorado);
+            color: #000000;
+            text-decoration: none;
+            padding: 14px 32px;
+            font-weight: bold;
+            border-radius: 30px;
+            margin: 10px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-contacto:hover {
+            background-color: var(--texto-blanco);
+            transform: scale(1.05);
+        }
+
+        .btn-secundario {
+            background-color: transparent;
+            color: var(--texto-blanco);
+            border: 2px solid var(--texto-blanco);
+        }
+
+        .btn-secundario:hover {
+            background-color: var(--texto-blanco);
+            color: #000000;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PORTADA CON IMAGEN DE FONDO -->
+    <header class="portada">
+        <div class="logo-contenedor">
+            <img src="logo.png" alt="Logo PamePanadería" onerror="this.style.display='none';">
+        </div>
+        <h1>PamePanadería</h1>
+        <p>La elegancia de lo artesanal • Calidad distinguida en cada detalle</p>
+        <a href="#menu" class="btn-bajar">Ver el Menú</a>
+    </header>
+
+    <div class="contenedor" id="menu">
+
+        <!-- SECCIÓN 1: FACTURAS -->
+        <h2 class="seccion-titulo">🥐 1. Facturas y Medialunas</h2>
+        
+        <div class="banner-horizontal">
+            <img src="todas_las_facturas.jpg" alt="Variedad de Facturas PamePanadería" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <span class="placeholder-camara" style="display:none; position: absolute; top: 45%;">📸 Foto de toda la variedad (16:9)</span>
+        </div>
+
+        <div class="grid-productos">
+            
+            <div class="tarjeta-producto">
+                <div class="foto-producto">
+                    <img src="medialunas_manteca.jpg" alt="Medialunas de Manteca" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <span class="placeholder-camara" style="display:none;">📸 Sin foto</span>
+                </div>
+                <div class="info-producto">
+                    <h3>Medialunas de Manteca</h3>
+                    <p>Bien doradas, esponjosas y pintadas con nuestro almíbar artesanal exclusivo.</p>
+                </div>
+            </div>
+
+            <div class="tarjeta-producto">
+                <div class="foto-producto">
+                    <img src="medialunas_grasa.jpg" alt="Medialunas de Grasa" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <span class="placeholder-camara" style="display:none;">📸 Sin foto</span>
+                </div>
+                <div class="info-producto">
+                    <h3>Medialunas de Grasa</h3>
+                    <p>Crocantes, livianas y con el punto justo de salinidad tradicional.</p>
+                </div>
+            </div>
+
+            <div class="tarjeta-producto">
+                <div class="foto-producto">
+                    <img src="facturas_clasicas.jpg" alt="Facturas de Membrillo y Crema" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <span class="placeholder-camara" style="display:none;">📸 Sin foto</span>
+                </div>
+                <div class="info-producto">
+                    <h3>Facturas Tradicionales</h3>
+                    <p>Masa suave horneada artesanalmente. Disponibles en sus dos versiones clásicas: con abundante crema pastelera casera o con el toque justo de membrillo dulce.</p>
+                </div>
+            </div>
+
+            <div class="tarjeta-producto">
+                <div class="foto-producto">
+                    <img src="tortitas_negras.jpg" alt="Tortitas Negras" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <span class="placeholder-camara" style="display:none;">📸 Sin foto</span>
+                </div>
+                <div class="info-producto">
+                    <h3>Tortitas Negras</h3>
+                    <p>Un clásico irresistible: masa súper tierna y esponjosa con una cubierta generosa de azúcar negra perfectamente caramelizada al horno.</p>
+                </div>
+            </div>
+
+            <div class="tarjeta-producto destacado">
+                <div class="foto-producto">
+                    <span class="destacado-tag">Recomendado</span>
+                    <img src="medialunas_jq.jpg" alt="Medialunas Rellenas" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <span class="placeholder-camara" style="display:none;">📸 Sin foto</span>
+                </div>
+                <div class="info-producto">
+                    <h3>Medialunas Rellenas de Jamón y Queso</h3>
+                    <p>Nuestra destacada opción agridulce: jamón seleccionado y queso fundido en su punto ideal.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- SECCIÓN 2: DULCES TRADICIONALES -->
+        <h2 class="seccion-titulo">🍩 2. Cositas Dulces</h2>
+        <div class="grid-productos">
+
+            <div class="tarjeta-producto">
+                <div class="foto-producto">
+                    <img src="bolas_fraile.jpg" alt="Bolas de Fraile" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <span class="placeholder-camara" style="display:none;">📸 Sin foto</span>
+                </div>
+                <div class="info-producto">
+                    <h3>Bolas de Fraile</h3>
+                    <p>Súper tiernas, rellenas de abundante dulce de leche repostero o crema pastelera.</p>
+                </div>
+            </div>
+
+            <div class="tarjeta-producto">
+                <div class="foto-producto">
+                    <img src="churros.jpg" alt="Churros Tradicionales" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <span class="placeholder-camara" style="display:none;">📸 Sin foto</span>
+                </div>
+                <div class="info-producto">
+                    <h3>Churros Tradicionales</h3>
+                    <p>Crocantes por fuera, suaves por dentro y pasados por azúcar fina.</p>
+                </div>
+            </div>
+
+            <div class="tarjeta-producto">
+                <div class="foto-producto">
+                    <img src="alfajores_maicena.jpg" alt="Alfajores de Maicena" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <span class="placeholder-camara" style="display:none;">📸 Sin foto</span>
+                </div>
+                <div class="info-producto">
+                    <h3>Alfajores de Maicena</h3>
+                    <p>Masa ultra suave que se desarma en la boca, con mucho dulce de leche y coco rallado alrededor.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- SECCIÓN 3: TARTAS Y PASTELERÍA (¡NUEVA!) -->
+        <h2 class="seccion-titulo">🎂 3. Tartas y Pastelería</h2>
+        
+        <div class="banner-horizontal">
+            <img src="tartas_varias.jpg" alt="Tartas artesanales PamePanadería" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <span class="placeholder-camara" style="display:none; position: absolute; top: 45%;">📸 Foto de Tartas y Pastelería (16:9)</span>
+        </div>
+
+        <div class="grid-productos">
+
+            <div class="tarjeta-producto">
+                <div class="foto-producto">
+                    <img src="pastafrola.jpg" alt="Pastafrola Tradicional" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <span class="placeholder-camara" style="display:none;">📸 Sin foto</span>
+                </div>
+                <div class="info-producto">
+                    <h3>Pastafrola Tradicional</h3>
+                    <p>Masa quebrada bien crocante y casera, rellena con el mejor dulce de membrillo o batata premium.</p>
+                </div>
+            </div>
+
+            <div class="tarjeta-producto">
+                <div class="foto-producto">
+                    <img src="torta_ricota.jpg" alt="Tarta de Ricota" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <span class="placeholder-camara" style="display:none;">📸 Sin foto</span>
+                </div>
+                <div class="info-producto">
+                    <h3>Tarta de Ricota Casera</h3>
+                    <p>Relleno súper cremoso con un sutil toque de vainilla y limón, terminada con azúcar impalpable.</p>
+                </div>
+            </div>
+
+            <div class="tarjeta-producto">
+                <div class="foto-producto">
+                    <img src="lemon_pie.jpg" alt="Lemon Pie" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <span class="placeholder-camara" style="display:none;">📸 Sin foto</span>
+                </div>
+                <div class="info-producto">
+                    <h3>Lemon Pie</h3>
+                    <p>Base crocante, una crema de limón fresca con el equilibrio justo de acidez y un merengue italiano impecable.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- SECCIÓN 4: DONAS EXCLUSIVAS (¡NUEVA!) -->
+        <h2 class="seccion-titulo">🍩 4. Donas Especiales</h2>
+        
+        <div class="banner-horizontal">
+            <img src="banner_donas.jpg" alt="Donas Glaseadas PamePanadería" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <span class="placeholder-camara" style="display:none; position: absolute; top: 45%;">📸 Foto de nuestras Donas (16:9)</span>
+        </div>
+
+        <div class="grid-productos">
+
+            <div class="tarjeta-producto destacado">
+                <div class="foto-producto">
+                    <span class="destacado-tag">Las Favoritas</span>
+                    <img src="donas_glaseadas.jpg" alt="Donas Glaseadas" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <span class="placeholder-camara" style="display:none;">📸 Sin foto</span>
+                </div>
+                <div class="info-producto">
+                    <h3>Donas Glaseadas</h3>
+                    <p>Masa ultra esponjosa, frita a la perfección y bañadas con un glaseado cristalino clásico que se derrite en la boca.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- SECCIÓN 5: SALADOS (Pasa a ser la sección 5) -->
+        <h2 class="seccion-titulo">🥖 5. Panificados y Salados</h2>
+        <div class="grid-productos">
+
+            <div class="tarjeta-producto">
+                <div class="foto-producto">
+                    <img src="bizcochitos.jpg" alt="Bizcochitos de Grasa" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <span class="placeholder-camara" style="display:none;">📸 Sin foto</span>
+                </div>
+                <div class="info-producto">
+                    <h3>Bizcochitos de Grasa</h3>
+                    <p>Ideales para acompañar el mate: horneados a la perfección y súper sabrosos.</p>
+                </div>
+            </div>
+
+            <div class="tarjeta-producto">
+                <div class="foto-producto">
+                    <img src="cuernitos.jpg" alt="Cuernitos" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <span class="placeholder-camara" style="display:none;">📸 Sin foto</span>
+                </div>
+                <div class="info-producto">
+                    <h3>Cuernitos</h3>
+                    <p>El clásico salado de hojaldre crocante hecho con materia prima de primera calidad.</p>
+                </div>
+            </div>
+
+            <div class="tarjeta-producto">
+                <div class="foto-producto">
+                    <img src="cremonitas.jpg" alt="Cremonitas" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <span class="placeholder-camara" style="display:none;">📸 Sin foto</span>
+                </div>
+                <div class="info-producto">
+                    <h3>Cremonitas</h3>
+                    <p>Capa por capa de hojaldre bien crocante por fuera y una miga sumamente suave por dentro.</p>
+                </div>
+            </div>
+
+            <div class="tarjeta-producto">
+                <div class="foto-producto">
+                    <img src="pan_campo.jpg" alt="Pancitos Caseros" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <span class="placeholder-camara" style="display:none;">📸 Sin foto</span>
+                </div>
+                <div class="info-producto">
+                    <h3>Pancitos Caseros / Pan de Campo</h3>
+                    <p>Frescos todos los días, con una corteza rústica y una miga espectacular para tu mesa.</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <footer>
+        <p>✨ Date un gusto hoy con la mejor calidad artesanal. ✨</p>
+        <a href="https://wa.me/5491161142165" class="btn-contacto" target="_blank">💬 Pedir por WhatsApp</a>
+        <a href="https://instagram.com/pamepanaderia" class="btn-contacto btn-secundario" target="_blank">📸 Instagram</a>
+        <a href="https://maps.app.goo.gl/M3gvq19uDzwW3nNM6" class="btn-contacto btn-secundario" target="_blank">📍 Gral. Aráoz de Lamadrid 5710</a>
+    </footer>
+
+</body>
+</html>
